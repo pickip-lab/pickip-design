@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>PICKIP 모바일 화면 모음</title>
+  <style>
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #27232e; }
+    * { box-sizing: border-box; }
+    body { width: 1440px; min-height: 740px; margin: 0; padding: 31px 33px; background: #f5f2f8; }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.04em; }
+    p { margin: 0 0 24px; color: #81798b; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(5, 250px); gap: 22px; }
+    .item { min-width: 0; }
+    .frame { position: relative; width: 250px; height: 541px; overflow: hidden; background: white; border-radius: 23px; box-shadow: 0 11px 30px rgba(42, 34, 52, .1); }
+    iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform: scale(.64); transform-origin: top left; pointer-events: none; }
+    .label { margin-top: 11px; color: #5b5264; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <p>확정한 블랙·연보라 로고를 사용한 모바일 화면 시안</p>
+  <div class="grid" id="grid"></div>
+  <script>
+    const groups = {
+      start: { title: '처음 시작하기', screens: [['splash','첫 로딩'],['login','카카오 로그인'],['welcome','첫 가입 안내'],['connections','플랫폼 연결'],['rules','수집 규칙']] },
+      setup: { title: '연결과 규칙 관리', screens: [['connections','플랫폼 연결'],['connection-detail','연결 상세'],['connection-error','연결 오류'],['rules','수집 규칙'],['rule-editor','규칙 직접 추가']] },
+      use: { title: '메시지 보관하고 관리하기', screens: [['inbox-empty','빈 보관함'],['inbox','메시지 목록'],['detail','메시지 상세'],['category-edit','분류 수정'],['profile','내 정보']] }
+    };
+    const group = groups[new URLSearchParams(location.search).get('group')] || groups.start;
+    document.getElementById('title').textContent = group.title;
+    document.getElementById('grid').innerHTML = group.screens.map(([key,label]) => `<div class="item"><div class="frame"><iframe src="../mobile.html?screen=${key}&preview=1" title="${label}"></iframe></div><div class="label">${label}</div></div>`).join('');
+  </script>
+</body>
+</html>

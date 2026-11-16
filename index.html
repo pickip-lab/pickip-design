@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PICKIP 화면 디자인</title>
+  <style>
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #211f28; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5f9; }
+    main { max-width: 1190px; margin: auto; padding: clamp(30px, 6vw, 80px) 24px 80px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 790; letter-spacing: .07em; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .intro { margin: 72px 0 39px; }
+    .intro small { color: #755e91; font-weight: 800; letter-spacing: .15em; }
+    h1 { font-size: clamp(35px, 5vw, 57px); letter-spacing: -.06em; line-height: 1.16; margin: 13px 0; }
+    .intro p { color: #817988; font-size: 14px; line-height: 1.7; margin: 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 19px; }
+    .card { background: white; border: 1px solid #e8e3ec; border-radius: 17px; overflow: hidden; }
+    .preview { height: 250px; display: grid; place-items: center; overflow: hidden; background: #efeaf4; }
+    .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .card-copy { padding: 25px; }
+    .card-copy small { color: #80669c; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+    h2 { margin: 8px 0; font-size: 22px; letter-spacing: -.04em; }
+    .card-copy p { color: #89818e; font-size: 12px; line-height: 1.65; margin: 0 0 19px; }
+    .card-copy a { display: inline-flex; background: #1d1b23; color: #fff; border-radius: 9px; padding: 12px 17px; text-decoration: none; font-size: 12px; font-weight: 730; }
+    .note { color: #9a93a0; font-size: 11px; margin-top: 25px; line-height: 1.6; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .intro { margin-top: 55px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="assets/pickip-icon-main.png" alt="">PICKIP</div>
+    <div class="intro"><small>DESIGN PREVIEW</small><h1>앱과 웹, 하나의 경험.</h1><p>처음 로그인한 순간부터 중요한 메시지를 다시 찾을 때까지의 화면을 살펴보세요.</p></div>
+    <div class="grid">
+      <section class="card"><div class="preview"><img src="previews/mobile-start.png" alt="모바일 앱 화면 시안 모음"></div><div class="card-copy"><small>13 SCREENS</small><h2>모바일 앱</h2><p>첫 로딩, 로그인, 첫 가입, 연결과 규칙, 보관함과 상세 화면.</p><a href="mobile.html">앱 화면 둘러보기 →</a></div></section>
+      <section class="card"><div class="preview"><img src="previews/web-manage.png" alt="웹 화면 시안 모음"></div><div class="card-copy"><small>13 SCREENS</small><h2>웹</h2><p>로그인부터 플랫폼 관리, 메시지 분류와 계정 화면까지.</p><a href="web.html">웹 화면 둘러보기 →</a></div></section>
+    </div>
+    <p class="note">이 화면들은 예시 데이터로 만든 디자인 시안입니다. 실제 계정 로그인과 플랫폼 연결은 실행하지 않습니다.</p>
+  </main>
+</body>
+</html>
