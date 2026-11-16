@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>PICKIP 웹 화면 모음</title>
+  <style>
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #27232e; }
+    * { box-sizing: border-box; }
+    body { width: 1440px; min-height: 1000px; margin: 0; padding: 26px 36px; background: #f5f2f8; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.04em; }
+    p { margin: 0 0 21px; color: #81798b; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 663px); gap: 19px 23px; }
+    .frame { width: 663px; height: 414px; position: relative; overflow: hidden; border-radius: 12px; background: white; box-shadow: 0 10px 29px rgba(42,34,52,.09); }
+    iframe { width: 1440px; height: 900px; position: absolute; top: 0; left: 0; border: 0; transform: scale(.46); transform-origin: top left; pointer-events: none; }
+    .label { margin-top: 7px; color: #5b5264; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <p>블랙·연보라 디자인을 웹 화면 전체에 적용한 시안</p>
+  <div class="grid" id="grid"></div>
+  <script>
+    const groups = {
+      start: { title: '처음 시작하기', screens: [['login','카카오 로그인'],['welcome','첫 가입 안내'],['connections','플랫폼 연결'],['connection-detail','연결 상세']] },
+      manage: { title: '메시지 모으고 관리하기', screens: [['rules','수집 규칙'],['rule-editor','이모지 규칙 추가'],['inbox','메시지 보관함'],['detail','메시지 상세']] },
+      states: { title: '상태와 계정 관리', screens: [['connection-error','연결 오류'],['inbox-empty','빈 보관함'],['category-edit','분류 수정'],['profile','내 정보']] }
+    };
+    const group = groups[new URLSearchParams(location.search).get('group')] || groups.start;
+    document.getElementById('title').textContent = group.title;
+    document.getElementById('grid').innerHTML = group.screens.map(([key,label]) => `<div><div class="frame"><iframe src="../web.html?screen=${key}&preview=1" title="${label}"></iframe></div><div class="label">${label}</div></div>`).join('');
+  </script>
+</body>
+</html>
