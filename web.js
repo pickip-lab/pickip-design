@@ -8,6 +8,8 @@ const screens = [
   ['detail', '메시지 상세'], ['category-edit', '분류 수정'], ['profile', '내 정보']
 ];
 const validScreens = new Set(screens.map(([key]) => key));
+// Keep this breakpoint aligned with the single-column inbox in web.css.
+const singlePane = window.matchMedia('(max-width: 1024px)');
 let screen = validScreens.has(query.get('screen')) ? query.get('screen') : 'login';
 let connections = { SLACK: 'NONE', DISCORD: 'NONE', MATTERMOST: 'NONE' };
 let selectedConnection = 'SLACK';
@@ -60,8 +62,8 @@ function pageHead(kicker, title, subtitle, action = '') {
 }
 function shell(content, active = '') {
   const items = [['inbox','▣','보관함'],['connections','⌁','플랫폼 연결'],['rules','☷','수집 규칙']];
-  const nav = items.map(([key,icon,label]) => `<button type="button" data-go="${key}" class="${active === key ? 'active' : ''}" ${active === key ? 'aria-current="page"' : ''}><span class="icon" aria-hidden="true">${icon}</span><span class="label">${label}</span></button>`).join('');
-  return `<div class="shell"><aside class="sidebar">${logo()}<p class="side-kicker">WORKSPACE</p><nav class="side-nav" aria-label="주 메뉴">${nav}</nav><div class="side-spacer"></div><p class="side-quote">Pick it, Keep it.<br>중요한 대화를 다시 찾기 쉽게.</p><button type="button" class="profile-trigger" data-go="profile"><span class="avatar">재현</span><span><strong>재현님</strong><small>내 보관함</small></span></button></aside><div><header class="mobile-header">${logo()}<button type="button" data-go="profile">내 정보</button></header><main class="main"><div class="content">${content}</div></main></div></div>`;
+  const nav = items.map(([key,icon,label]) => `<button type="button" data-go="${key}" aria-label="${label}" title="${label}" class="${active === key ? 'active' : ''}" ${active === key ? 'aria-current="page"' : ''}><span class="icon" aria-hidden="true">${icon}</span><span class="label">${label}</span></button>`).join('');
+  return `<div class="shell"><aside class="sidebar">${logo()}<p class="side-kicker">WORKSPACE</p><nav class="side-nav" aria-label="주 메뉴">${nav}</nav><div class="side-spacer"></div><p class="side-quote">Pick it, Keep it.<br>중요한 대화를 다시 찾기 쉽게.</p><button type="button" class="profile-trigger" data-go="profile" aria-label="내 정보"><span class="avatar">재현</span><span><strong>재현님</strong><small>내 보관함</small></span></button></aside><div><header class="mobile-header">${logo()}<button type="button" data-go="profile">내 정보</button></header><main class="main"><div class="content">${content}</div></main><nav class="bottom-nav" aria-label="주 메뉴">${nav}</nav></div></div>`;
 }
 function loginView() {
   return `<main class="auth-layout"><section class="auth-brand-panel">${logo()}<div class="auth-orbit"></div><div class="auth-preview-card" aria-hidden="true"><strong># product</strong><div class="line"></div><div class="line short"></div><span class="tag">결정 · 저장됨</span></div><h1>흩어진 메시지,<br><em>한곳에.</em></h1><p>메신저에서 이모지로 골라 담고<br>필요할 때 바로 꺼내보세요.</p></section><section class="auth-form-panel"><div class="auth-form"><img class="mini-logo" src="assets/pickip-icon-main.png" alt="PICKIP"><p class="eyebrow">WELCOME TO PICKIP</p><h2>중요한 대화를<br>다시 찾기 쉽게.</h2><p>카카오 계정으로 간편하게 시작해 보세요.</p><div class="auth-divider"></div><button type="button" class="kakao-button" data-action="login" aria-label="카카오 로그인"><img src="assets/kakao-login.svg" alt="카카오 로그인"></button><p class="auth-note">처음 이용하면 카카오 로그인 후 계정이 자동으로 만들어집니다.</p></div></section></main>`;
@@ -248,7 +250,7 @@ document.addEventListener('click', event => {
   }
   if (action === 'select-message') {
     selectedId = Number(button.dataset.id);
-    render();
+    if (singlePane.matches) go('detail'); else render();
   }
   if (action === 'save-categories') {
     selectedMessage().categories = [...editingCategories];
